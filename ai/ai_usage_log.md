@@ -141,4 +141,4 @@ Required per University of Scranton AI Policy, HamSCI Generative AI Use Agreemen
 - **Sections/Files Affected**: `.claude/rules/grant-management.md` (new "Charges" section).
 - **Nature of Contribution**: Drafting (rule).
 - **Human Review Status**: Pending review via PR.
-- **Git Hash**: pending (branch grant-charges-pointer)
+- **Git Hash**: `271cefb`, branch `grant-charges-pointer`, PR w2naf-academia/ai_project_template#10.
