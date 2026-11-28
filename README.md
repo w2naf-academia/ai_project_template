@@ -49,7 +49,7 @@ Claude session notices and offers to do it.
 - **`CLAUDE.md`** — top-level project instructions consumed automatically by Claude Code, with placeholders for project specifics.
 - **`.claude/rules/ai-governance.md`** — standing AI-use policies (Scranton, HamSCI, NASA, NSF) plus a funder-specific section.
 - **`.claude/commands/commit.md`** — the `/commit` slash command that logs the AI session, then commits each changed repo (submodules first) on a feature branch and opens a pull request for human review and merge. Auto-detects submodules.
-- **`ai/ai_usage_log.md`** — append-only log of every substantive AI-assisted session.
+- **`ai/log/`** — the AI usage log, one file per pull request (`<year>/<date>_<branch>.md`), so open pull requests never conflict over it. `ai/ai_usage_log.md` holds the log's header and older entries; `ai/show_log.py` prints everything in time order.
 - **`.gitignore`** — generic LaTeX + Python build artifacts.
 - **Optional rule files** for LaTeX writing and Python code, with "delete if unused" headers.
 - **Optional grant-repository standard**: `.claude/rules/grant-management.md` (layout, `grant.yaml` schema, file naming, sensitive material) and the `/grant-setup` command that applies it. Keep both only in a repository that manages one sponsored award.

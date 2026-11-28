@@ -50,7 +50,18 @@ Use this format. Use the **actual running model ID** in the Tool field (e.g., `c
 
 Present the draft to the user. Wait for confirmation or corrections.
 
-### 5. Append the entry to `ai/ai_usage_log.md`
+### 5. Add the entry to this branch's log file
+The log keeps **one file per pull request**, so that two open pull requests never edit the same
+file and never conflict over the log:
+```
+ai/log/<YYYY>/<YYYY-MM-DD>_<branch>.md
+```
+The date is the day the branch's first entry is written, and `<branch>` is the feature branch
+from step 6. Choose the branch name before writing the file. If the file does not exist yet,
+create it with a one-line heading, `# AI usage log: <branch>`, then the entry. If the branch already
+has a file (a later session on the same pull request), append the entry to it. Never add entries
+to `ai/ai_usage_log.md`: it holds the log's header and the entries made before per-PR files.
+`python3 ai/show_log.py` prints the whole log, old and new, in time order.
 
 ### 6. Every repo with changes: feature branch, commit, push the branch, open a PR
 Nothing is committed directly to `main`, in this repo or any submodule. Work the submodules
@@ -82,7 +93,7 @@ the PR, then merge." If a PR has already been marked ready and you push a substa
 return it to draft with `gh pr ready --undo`; the log hash update and a merge of `main` made only
 to resolve a conflict are exempt.
 
-In the main repo, stage `ai/ai_usage_log.md` with the other changed files. **Do not stage a
+In the main repo, stage the branch's log file (`ai/log/...`) with the other changed files. **Do not stage a
 submodule pointer that names an unmerged branch commit.**
 
 A brand-new repository whose remote has no `main` yet is the one exception: its first commit
@@ -92,15 +103,17 @@ seeds `main`. Ask before that push.
 ```bash
 git log --oneline -1
 ```
-Update the entry's **Git Hash** field with the branch commit and PR for each repo (e.g.
+Update the entry's **Git Hash** field, in the branch's log file, with the branch commit and PR
+for each repo (e.g.
 `main-repo=abc1234 (PR owner/repo#5), sub=def5678 (PR owner/sub#3)`). Commit that on the same
 branch with a plain message without the `[AI-assisted]` prefix, such as
 `Update AI usage log with git hashes`, and push it. Give the user the PR URL again (step 6).
 
-That is the last log update for this change, and it never needs a PR of its own. A merge commit
+That is the last log update for this change, and it never needs a PR of its own. Because the
+entry lives in the branch's own file, merging `main` into the branch never conflicts over the log. A merge commit
 keeps every branch SHA, so the recorded hash stays valid after the merge. If a PR is squash- or
-rebase-merged, its branch SHAs no longer exist: correct them to the merged SHA on the next
-branch that touches the log.
+rebase-merged, its branch SHAs no longer exist: correct them to the merged SHA in that
+branch's log file, on the next branch you open.
 
 ### 8. After a submodule PR merges: bump the pointer
 ```bash

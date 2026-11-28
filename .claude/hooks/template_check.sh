@@ -46,8 +46,10 @@ def tip(repo, branch):
     except Exception:
         return None
 
-# Files whose changes never need adopting: each repository's own record and AI log.
+# Files whose changes never need adopting: each repository's own record and AI log
+# (the log header file and every per-PR log file under ai/log/).
 OWN = {".claude/template.json", "ai/ai_usage_log.md"}
+OWN_PREFIXES = ("ai/log/",)
 
 def changed(repo, base, head):
     """Files changed between two commits (GitHub compare API), or None if unknown."""
@@ -66,7 +68,7 @@ def relevant(repo, base, head, ignore):
     files = changed(repo, base, head)
     if files is None:
         return ["(file list unavailable)"]
-    return [f for f in files if f not in ignore]
+    return [f for f in files if f not in ignore and not f.startswith(OWN_PREFIXES)]
 
 def summary(files):
     return ", ".join(files[:6]) + (f" and {len(files) - 6} more" if len(files) > 6 else "")

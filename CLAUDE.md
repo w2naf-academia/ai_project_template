@@ -30,7 +30,9 @@ This project starts from the `ai_project_template` scaffold. Add or remove top-l
 │       └── grant-management.md   ← delete unless this repo manages one award
 │                                    (with commands/grant-setup.md)
 ├── ai/
-│   └── ai_usage_log.md           ← mandatory AI session log
+│   ├── log/<year>/<date>_<branch>.md ← mandatory AI session log: one file per pull request
+│   ├── ai_usage_log.md           ← log header and policy; entries made before per-PR files
+│   └── show_log.py               ← prints the whole log in time order
 └── {{PROJECT-SPECIFIC FOLDERS}}  ← e.g., manuscript/, src/, posters/, proposal/
 ```
 
@@ -78,5 +80,6 @@ to the template in the same session.
 
 ## AI Governance
 All AI-assisted work must comply with the policies in `.claude/rules/ai-governance.md`.
-Every substantive AI session must be logged in `ai/ai_usage_log.md` before committing.
+Every substantive AI session must be logged before committing, in the branch's own file under
+`ai/log/` (see `/commit`).
 Use the `/commit` command to handle logging and committing in the correct order.

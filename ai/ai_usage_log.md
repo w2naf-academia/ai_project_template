@@ -7,7 +7,12 @@ Required per University of Scranton AI Policy, HamSCI Generative AI Use Agreemen
 
 ---
 
-<!-- Append new entries below this line, newest at the bottom. Use the format produced by the /commit command. -->
+**Where entries go.** Each pull request keeps its own log file,
+`ai/log/<year>/<YYYY-MM-DD>_<branch>.md`, so that open pull requests never conflict over the log.
+This file holds the log's header and the entries made before per-PR files; add nothing below.
+`python3 ai/show_log.py` prints the whole log in time order.
+
+<!-- Entries made before per-PR log files. Do not append here; see "Where entries go" above. -->
 
 ## [2026-04-25 13:26 EDT]
 - **Tool**: Claude (Anthropic), claude-opus-4-7
