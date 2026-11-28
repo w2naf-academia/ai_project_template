@@ -32,7 +32,10 @@ All AI-assisted work on this project must comply with the following policies. Vi
 
 ## AI Usage Logging Requirements
 
-**Every substantive AI session must be logged in `ai/ai_usage_log.md` before committing.**
+**Every substantive AI session must be logged before committing**, in the branch's own file,
+`ai/log/<year>/<YYYY-MM-DD>_<branch>.md` (one file per pull request, so that open pull requests
+never conflict over the log). `ai/ai_usage_log.md` keeps the log's header and any entries made
+before the per-PR files; `python3 ai/show_log.py` prints the whole log in time order.
 
 Each log entry must include:
 - **Date/Time**: From system clock — never estimated (use `date` command)

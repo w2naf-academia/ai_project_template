@@ -47,7 +47,7 @@ reporting/        ← <yyyy>_year<N>/ per annual report (drafts, submitted versi
                     receipt); final/ for closeout reports
 reference/        ← sponsor guides and policies (PAPPG, GCAM, award terms references)
 notes/            ← YYYY-MM-DD_<topic>.md, one per working session
-ai/               ← ai_usage_log.md
+ai/               ← log/ (one AI log file per pull request), ai_usage_log.md, show_log.py
 ```
 
 Add these only when an award needs them: `subawards/<partner>/` (outgoing subawards),

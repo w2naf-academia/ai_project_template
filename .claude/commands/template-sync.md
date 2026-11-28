@@ -50,15 +50,17 @@ and having its objects locally is what lets `git apply --3way` merge changes in 
 
 ### 2. Explain the changes before touching anything
 Summarize each upstream commit for the user in a sentence: what it changes and why (the commit
-messages and the template's `ai/ai_usage_log.md` say). Skip `ai/ai_usage_log.md` itself: the
-template's log belongs to the template.
+messages and the template's `ai/ai_usage_log.md` say). Skip `ai/ai_usage_log.md` and `ai/log/`
+themselves: the template's log belongs to the template.
 
 ### 3. Apply them, file by file
 On a feature branch (`git switch -c template-sync-<date> origin/main`, or `master` where that is
 the default), for each file the template changed:
 
-- **`.claude/template.json` and `ai/ai_usage_log.md`:** never taken from the template. They
-  are each repository's own record and log, and the session-start check ignores changes to them.
+- **`.claude/template.json`, `ai/ai_usage_log.md` and everything under `ai/log/`:** never taken
+  from the template. They are each repository's own record and log, and the session-start check
+  ignores changes to them. `ai/show_log.py` is ordinary template code and is adopted like any other
+  file.
 - **In `not_adopted`:** report it and skip it. A project's `README.md` is normally here: the
   template's README describes the template.
 - **New in the template:** add it, unless it is clearly scaffolding this project has outgrown;
