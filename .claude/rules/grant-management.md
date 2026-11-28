@@ -120,6 +120,29 @@ acknowledgments, flow-down obligations and the reporting calendar, each citing i
 Where it repeats a fact from `grant.yaml`, the two must agree; when a new document changes a
 fact, update both in the commit that adds the document.
 
+## Charges
+
+When the PI hands over a document that records money on this account (a purchase request,
+quote, invoice or receipt; a P-card charge; a travel or reimbursement voucher; a special
+compensation voucher; a timesheet; a transfer; a deposit), file it **and reconcile it**.
+
+The full procedure is the portfolio hub's `/file-charge`
+(`academia_management/.claude/commands/file-charge.md`), because a charge is also recorded in the
+hub's Master Budget and trackers, which a session in this repository cannot see. In short:
+
+1. File it: `finance/orders/YYYYMMDD_<item_or_vendor>/` with a `README.md` (what, who asked and
+   who approved, in their words, vendor, amount, budget line, charging rationale, contents,
+   reconciliation); the PI's salary vouchers go in `personnel/pi_effort/`. Add the row to
+   `finance/orders/README.md` where the repository keeps an orders index.
+2. Reconcile it: amount against the invoice and the ledger recap; not already filed; room left on
+   the budget line; inside the award period and under the obligation; fits the award's purpose;
+   fringe and F&A at the award's own rates; hours × rate equal the amount.
+3. Report every mismatch to the PI. Never change a ledger or a tracker to make it agree without the
+   PI's decision.
+
+In a session opened here rather than in the hub, file and reconcile in this repository, then tell
+the PI which hub records (the Master Budget ledger tab, the hours tracker) still need the charge.
+
 ## Sensitive material
 
 This repository holds salaries, fringe and indirect rates, budgets, receipts and vendor
