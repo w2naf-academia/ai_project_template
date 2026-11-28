@@ -134,3 +134,11 @@ Required per University of Scranton AI Policy, HamSCI Generative AI Use Agreemen
 - **Nature of Contribution**: Edit of workflow instructions from NAF's verbatim instruction and his acceptance of four proposed refinements.
 - **Human Review Status**: Pending review via PR.
 - **Git Hash**: `3ecbb1b`, branch `pr-draft-workflow`, PR w2naf-academia/ai_project_template#9.
+
+## [2026-11-28 14:33 UTC]
+- **Tool**: Claude (Anthropic), claude-opus-5-5
+- **Session Purpose**: Add a "Charges" section to the grant-management rule pointing award repositories to the portfolio hub's /file-charge procedure, at the PI's request ("Yes", to adding the pointer to every award repository through the template).
+- **Sections/Files Affected**: `.claude/rules/grant-management.md` (new "Charges" section).
+- **Nature of Contribution**: Drafting (rule).
+- **Human Review Status**: Pending review via PR.
+- **Git Hash**: `271cefb`, branch `grant-charges-pointer`, PR w2naf-academia/ai_project_template#10.
