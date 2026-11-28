@@ -13,4 +13,4 @@
   `.claude/rules/grant-management.md`; `README.md`; this file, the first per-PR log file.
 - **Nature of Contribution**: Code generation and edit.
 - **Human Review Status**: Pending review
-- **Git Hash**: pending
+- **Git Hash**: 380c926, branch `per-pr-ai-log`
